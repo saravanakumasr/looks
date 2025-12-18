@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Travel Booking Website</title>
+  <style>
+    /* Basic Reset */
+    * { margin:0; padding:0; box-sizing:border-box; font-family: Arial, sans-serif; }
+
+    body { background: #f0f2f5; color: #333; }
+
+    header { background-color: #4a90e2; color: white; padding: 20px 0; text-align: center; }
+    header h1 { font-size: 2rem; }
+
+    nav { margin-top: 10px; }
+    nav a { color: white; margin: 0 15px; text-decoration: none; font-weight: bold; }
+    nav a:hover { text-decoration: underline; }
+
+    .container { max-width: 1200px; margin: 20px auto; padding: 0 20px; }
+
+    .booking-form { background: white; padding: 20px; border-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,0.1); margin-bottom: 30px; }
+    .booking-form h2 { margin-bottom: 15px; }
+    .booking-form label { display:block; margin-bottom:5px; font-weight: bold; }
+    .booking-form input, .booking-form select { width:100%; padding:10px; margin-bottom:15px; border-radius:5px; border:1px solid #ccc; }
+    .booking-form button { padding:10px 20px; background:#4a90e2; color:white; border:none; border-radius:5px; cursor:pointer; font-size:1rem; }
+    .booking-form button:hover { background:#357ABD; }
+
+    .cards { display:grid; grid-template-columns: repeat(auto-fit,minmax(250px,1fr)); gap:20px; }
+    .card { background:white; border-radius:10px; padding:15px; box-shadow:0 0 10px rgba(0,0,0,0.1); }
+    .card h3 { margin-bottom:10px; }
+    .card p { margin-bottom:10px; }
+    .card button { background:#28a745; }
+
+    footer { background:#333; color:white; text-align:center; padding:20px 0; margin-top:30px; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Travel Booking Portal</h1>
+  <nav>
+    <a href="#bus">Bus</a>
+    <a href="#car">Car</a>
+    <a href="#hotel">Hotel</a>
+  </nav>
+</header>
+
+<div class="container">
+
+  <!-- Booking Form -->
+  <div class="booking-form">
+    <h2>Book Your Travel</h2>
+    <label for="type">Select Type</label>
+    <select id="type">
+      <option value="bus">Bus</option>
+      <option value="car">Car</option>
+      <option value="hotel">Hotel</option>
+    </select>
+
+    <label for="destination">Destination</label>
+    <input type="text" id="destination" placeholder="Enter city or location">
+
+    <label for="from-date">From Date</label>
+    <input type="date" id="from-date">
+
+    <label for="to-date">To Date</label>
+    <input type="date" id="to-date">
+
+    <label for="passengers">Passengers / Rooms</label>
+    <input type="number" id="passengers" value="1" min="1">
+
+    <button onclick="searchBooking()">Search</button>
+  </div>
+
+  <!-- Result Cards -->
+  <div class="cards" id="results">
+    <!-- Example card: will be populated with JS -->
+  </div>
+
+</div>
+
+<footer>
+  &copy; 2025 Travel Booking Portal. All Rights Reserved.
+</footer>
+
+<script>
+function searchBooking() {
+  const type = document.getElementById('type').value;
+  const destination = document.getElementById('destination').value;
+  const fromDate = document.getElementById('from-date').value;
+  const toDate = document.getElementById('to-date').value;
+  const passengers = document.getElementById('passengers').value;
+
+  const resultsDiv = document.getElementById('results');
+  resultsDiv.innerHTML = '';
+
+  for (let i=1; i<=4; i++) {
+    const card = document.createElement('div');
+    card.classList.add('card');
+    card.innerHTML = `
+      <h3>${type.charAt(0).toUpperCase() + type.slice(1)} Booking ${i}</h3>
+      <p>Destination: ${destination}</p>
+      <p>From: ${fromDate} To: ${toDate}</p>
+      <p>Passengers / Rooms: ${passengers}</p>
+      <button onclick="alert('Booked ${type} ${i}!')">Book Now</button>
+    `;
+    resultsDiv.appendChild(card);
+  }
+}
+</script>
+
+</body>
+</html>

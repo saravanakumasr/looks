@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LOOKS TECH Dashboard</title>
+  
+  <style>
+    /* ---------- Base ---------- */
+    :root{
+      --bg:#0e0e2c; --panel:#1e1e4a; --accent:#00f0ff; --muted:#cbd5e1;
+      --card:#1b1b45;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{
+      font-family: "Segoe UI", Roboto, system-ui, sans-serif;
+      background: radial-gradient(1200px 600px at 10% 10%, rgba(0,240,255,0.04), transparent 8%),
+                  radial-gradient(800px 400px at 90% 90%, rgba(0,0,0,0.12), transparent 15%),
+                  var(--bg);
+      color:var(--muted);
+      min-height:100vh;
+      display:flex;
+      gap:20px;
+      overflow:hidden;
+    }
+
+    /* ---------- Sidebar ---------- */
+    .sidebar{
+      width:260px;padding:24px;background:#151533;border-right:1px solid rgba(255,255,255,0.02);
+      display:flex;flex-direction:column;gap:16px;
+    }
+    .logo{
+      font-weight:800;color:var(--accent);font-size:20px;letter-spacing:0.6px;
+      display:flex;align-items:center;gap:12px;
+    }
+    /* animated glowing logo icon */
+    .logo .orb{
+      width:36px;height:36px;border-radius:50%;
+      background:conic-gradient(from 120deg, #00f0ff, #00c7d6, #0066ff);
+      box-shadow:0 0 12px rgba(0,240,255,0.18), inset 0 -8px 24px rgba(0,0,0,0.25);
+      animation:spinOrb 6s linear infinite, glow 2.6s ease-in-out infinite;
+    }
+    @keyframes spinOrb{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+    @keyframes glow{0%,100%{filter:drop-shadow(0 0 2px rgba(0,240,255,0.08))}50%{filter:drop-shadow(0 0 24px rgba(0,240,255,0.22))}}
+
+    .sidebar a{color:var(--muted);text-decoration:none;padding:8px 4px;border-radius:6px;display:block}
+    .sidebar a:hover{color:var(--accent);background:rgba(0,240,255,0.02)}
+
+    /* ---------- Main area ---------- */
+    .container{flex:1;padding:22px;overflow:auto;position:relative;z-index:2}
+    .header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+    .greeting{font-size:18px;color:#e7fefe}
+    .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:18px}
+    .card{background:var(--card);padding:16px;border-radius:12px;box-shadow:0 6px 20px rgba(0,0,0,0.6);min-height:86px;display:flex;flex-direction:column;justify-content:center}
+    .card h2{color:var(--accent);font-size:20px;margin-bottom:6px}
+    .card p{color:var(--muted);font-size:13px}
+
+    /* team preview */
+    .team-preview{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:8px}
+    .mini-card{background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);padding:12px;border-radius:10px;text-align:center}
+    .mini-card img{width:56px;height:56px;border-radius:50%;border:2px solid rgba(0,240,255,0.12);margin-bottom:8px}
+
+    /* project/workshop section */
+    .section{margin-top:18px;background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);padding:16px;border-radius:12px}
+
+    /* ---------- Team Button ---------- */
+    .team-cta{display:inline-flex;gap:10px;align-items:center;background:linear-gradient(90deg,var(--accent),#00c7d6);color:#002; padding:10px 14px;border-radius:10px;font-weight:600;text-decoration:none;box-shadow:0 10px 30px rgba(0,240,255,0.08)}
+    .team-cta:hover{transform:translateY(-3px);transition:all .18s ease}
+
+    /* ---------- 3D rotating globe background ---------- */
+    .globe-wrap{
+      position:fixed;right:-6vw;top:-8vh;width:60vw;height:60vh;pointer-events:none;opacity:0.08;z-index:1;
+      display:flex;align-items:center;justify-content:center;transform:translateZ(0);
+    }
+    .globe{
+      width:420px;height:420px;border-radius:50%;
+      background:
+        radial-gradient(circle at 30% 30%, rgba(255,255,255,0.06), transparent 8%),
+        conic-gradient(from 90deg, rgba(0,200,255,0.08), rgba(0,140,255,0.04), rgba(0,200,255,0.06), rgba(0,140,255,0.02));
+      position:relative;box-shadow:0 20px 80px rgba(0,0,0,0.6), inset 0 6px 40px rgba(255,255,255,0.02);
+      animation:rotateGlobe 32s linear infinite;
+      filter:blur(.2px);
+    }
+    .globe::after{
+      content:"";position:absolute;inset:0;border-radius:50%;
+      background: radial-gradient(circle at 60% 30%, rgba(0,240,255,0.06), transparent 8%);
+      mix-blend-mode:screen;opacity:0.9;
+    }
+    @keyframes rotateGlobe{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+
+    /* ---------- Responsive ---------- */
+    @media (max-width:1100px){ .cards{grid-template-columns:repeat(2,1fr)} .team-preview{grid-template-columns:repeat(2,1fr)} }
+    @media (max-width:720px){
+      .sidebar{display:none} body{padding:16px}
+      .cards{grid-template-columns:1fr}
+      .team-preview{grid-template-columns:1fr}
+      .container{padding:8px}
+    }
+
+    /* small utility */
+    ul {list-style:none}
+    .muted {color:#9fb6bf;font-size:13px}
+  </style>
+</head>
+<body>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" aria-label="Left Navigation">
+    <div class="logo">
+      <span class="orb" aria-hidden="true"></span>
+      LOOKS TECH
+    </div>
+    <nav>
+      <a href="registration.html">Registration</a>
+      <a href="#">Dashboard</a>
+      <a href="#">Projects</a>
+      <a href="#">Project Centre</a>
+      <a href="#">Workshop Centre</a>
+      <a href="team.html">Team Page</a>
+      <a href="#">Analytics</a>
+      <a href="#">Clients</a>
+      <a href="#">Settings</a>
+      <a href="#">Logout</a>
+    </nav>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="container">
+    <div class="header">
+      <div class="greeting">Welcome, <strong style="color:#dafbff">LOOKS TECH</strong> 👋</div>
+      <div>
+        <a class="team-cta" href="team.html">Open Team Page →</a>
+      </div>
+    </div>
+
+    <section class="cards" aria-label="stats">
+      <div class="card"><h2>0</h2><p>Active Projects</p></div>
+      <div class="card"><h2>0</h2><p>Tasks in Progress</p></div>
+      <div class="card"><h2>0</h2><p>System Alerts</p></div>
+      <div class="card"><h2>99.98%</h2><p>Uptime</p></div>
+    </section>
+
+    <section class="section">
+      <h3 style="color:#dffaff;margin-bottom:8px">Project & Workshop Centre Overview</h3>
+      <div class="muted">
+        <ul>
+          <li>📁 Project Centre – Manage academic & industry projects</li>
+          <li>🛠 Workshop Centre – Schedule & track workshop sessions</li>
+          <li>📊 Combined analytics integrated with dashboard</li>
+        </ul>
+      </div>
+
+      <div style="margin-top:12px" class="team-preview" aria-hidden="false">
+        <div class="mini-card">
+          <img src="https://via.placeholder.com/80" alt="Dr S Kannan"><div><strong>Dr. S. Kannan</strong><div class="muted">Founder</div></div>
+        </div>
+        <div class="mini-card">
+          <img src="https://via.placeholder.com/80" alt="M Saravanakumar"><div><strong>Mr. M. Saravanakumar</strong><div class="muted">Director</div></div>
+        </div>
+        <div class="mini-card">
+          <img src="https://via.placeholder.com/80" alt="Dharani Devi"><div><strong>Mrs. M. Dharani Devi</strong><div class="muted">Manager</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="margin-top:16px">
+      <h3 style="color:#dffaff">Quick Actions</h3>
+      <div style="display:flex;gap:12px;margin-top:12px;flex-wrap:wrap">
+        <a class="team-cta" href="team.html">Open Team Page</a>
+        <button onclick="openFirebaseDemo()" style="padding:10px 12px;border-radius:8px;border:0;background:#0ad6c6;color:#002;font-weight:700">Save demo member (Firebase)</button>
+        <button onclick="postToPHP()" style="padding:10px 12px;border-radius:8px;border:0;background:#0066ff;color:white;font-weight:700">POST demo member (PHP)</button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 3D GLOBE -->
+  <div class="globe-wrap" aria-hidden="true">
+    <div class="globe"></div>
+  </div>
+
+  <!-- ---------- Firebase + PHP demo scripts (replace configs) ---------- -->
+  <script>
+    /* ====== FIREBASE DEMO (client) - replace config with your own ======
+       - Add firebase scripts in production HTML (cdn) or include via bundler.
+       - This demo uses modular Firebase v9+ API style but here we mimic the flow:
+    */
+    async function openFirebaseDemo(){
+      // NOTE: This is a placeholder demo. Replace with actual Firebase initialization.
+      // Example: initializeApp(firebaseConfig) and then use getFirestore() / setDoc()
+      alert("Demo: In production replace this with your Firebase initialization + addMember() call.\n\nSee firebase-snippet.js example provided.");
+    }
+
+    /* ====== Simple PHP POST demo (calls save_member.php) ====== */
+    async function postToPHP(){
+      const payload = {
+        name: "Demo Member",
+        role: "Member",
+        email: "saravanakumasr@lookstech.test",
+        phone: "+91 8681819168"
+      };
+      try{
+        const res = await fetch('save_member.php', {
+          method:'POST',
+          headers:{'Content-Type':'application/json'},
+          body: JSON.stringify(payload)
+        });
+        const txt = await res.text();
+        alert('Server response: ' + txt);
+      }catch(err){
+        alert('Could not reach PHP endpoint (demo). See console for details.'); console.error(err);
+      }
+    }
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LOOKS TECH – Advanced Dashboard</title>
+
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+        font-family: 'Segoe UI', sans-serif;
+        background: radial-gradient(circle at top left, #0e0e2c, #060619 70%);
+        color: #e0e0ff;
+        display: flex;
+        height: 100vh;
+        overflow: hidden;
+    }
+
+    /* SIDEBAR */
+    .sidebar {
+        width: 260px;
+        background: rgba(20, 20, 60, 0.7);
+        backdrop-filter: blur(10px);
+        border-right: 1px solid #00f0ff44;
+        padding: 20px;
+    }
+
+    .logo {
+        font-size: 26px;
+        font-weight: bold;
+        color: #00f0ff;
+        margin-bottom: 30px;
+        text-shadow: 0 0 15px #00f0ff;
+        animation: glow 2s infinite alternate;
+    }
+
+    @keyframes glow {
+        from { text-shadow: 0 0 10px #00f0ff; }
+        to   { text-shadow: 0 0 20px #00eaff, 0 0 25px #00f0ff; }
+    }
+
+    .sidebar a {
+        display: block;
+        text-decoration: none;
+        color: #ccc;
+        padding: 12px;
+        margin: 8px 0;
+        border-radius: 8px;
+        transition: 0.3s;
+    }
+
+    .sidebar a:hover {
+        background: #00f0ff22;
+        color: #00f0ff;
+        transform: translateX(8px);
+        box-shadow: 0 0 10px #00f0ff;
+    }
+
+    /* MAIN AREA */
+    .main {
+        flex: 1;
+        padding: 20px;
+        overflow-y: auto;
+    }
+
+    .top-bar {
+        width: 100%;
+        padding: 15px 25px;
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 12px;
+        margin-bottom: 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        backdrop-filter: blur(10px);
+        border: 1px solid #00f0ff33;
+        box-shadow: 0 0 15px #000;
+    }
+
+    .top-bar h2 {
+        color: #00f0ff;
+        text-shadow: 0 0 12px #00f0ff;
+    }
+
+    /* STAT CARDS */
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+        margin-bottom: 30px;
+    }
+
+    .stat-card {
+        background: linear-gradient(145deg, #111133, #1b1b45);
+        padding: 25px;
+        border-radius: 14px;
+        text-align: center;
+        color: white;
+        box-shadow: 0 0 20px #000;
+        border: 1px solid #00f0ff33;
+        transition: 0.4s;
+        transform-style: preserve-3d;
+    }
+
+    .stat-card:hover {
+        transform: scale(1.05) rotateY(10deg);
+        box-shadow: 0 0 25px #00f0ff;
+    }
+
+    .stat-card h1 {
+        font-size: 48px;
+        color: #00f0ff;
+        margin-bottom: 10px;
+    }
+
+    /* ACTIVITY SECTION */
+    .activity-box {
+        background: #14143a;
+        padding: 25px;
+        border-radius: 14px;
+        border: 1px solid #00f0ff44;
+        box-shadow: 0 0 20px #000;
+    }
+
+    .activity-box h3 {
+        color: #00f0ff;
+        margin-bottom: 10px;
+    }
+
+    .activity-box ul li {
+        list-style: none;
+        padding: 8px 0;
+        border-bottom: 1px solid #ffffff22;
+    }
+
+    /* RESPONSIVE FIX */
+    @media (max-width: 768px) {
+        body { flex-direction: column; }
+        .sidebar { width: 100%; height: auto; }
+    }
+</style>
+
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+    <div class="logo">LOOKS TECH</div>
+
+    <a href="dashboard2.html">🏠 Dashboard</a>
+    <a href="#">📁 Projects</a>
+    <a href="#">🏢 Project Centre</a>
+    <a href="#">🎓 Workshop Centre</a>
+    <a href="team.html">👥 Team</a>
+    <a href="registration.html">📝 Registration</a>
+    <a href="#">📊 Analytics</a>
+    <a href="#">⚙ Settings</a>
+    <a href="#">🚪 Logout</a>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="main">
+
+    <div class="top-bar">
+        <h2>Welcome back, LOOKS TECH 🚀</h2>
+        <span>Last Login: Today</span>
+    </div>
+
+    <!-- STATISTICS -->
+    <div class="stats-grid">
+
+        <div class="stat-card">
+            <h1>12</h1>
+            <p>Active Projects</p>
+        </div>
+
+        <div class="stat-card">
+            <h1>34</h1>
+            <p>Tasks in Progress</p>
+        </div>
+
+        <div class="stat-card">
+            <h1>02</h1>
+            <p>System Alerts</p>
+        </div>
+
+        <div class="stat-card">
+            <h1>99.98%</h1>
+            <p>Server Uptime</p>
+        </div>
+
+    </div>
+
+    <!-- ACTIVITY -->
+    <div class="activity-box">
+        <h3>Recent Activity</h3>
+        <ul>
+            <li>✔ New member registered: Mr. Balaji</li>
+            <li>✔ Workshop Centre Updated</li>
+            <li>✔ New AI Research project approved</li>
+            <li>✔ Server security patch applied</li>
+        </ul>
+    </div>
+
+</div>
+
+</body>
+</html>
